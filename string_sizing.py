@@ -3,7 +3,7 @@ string_sizing.py - Valid PV string length for an inverter.
 
 Maximum modules per string: Voc at the coldest site temperature must stay
 below the inverter's maximum DC voltage.
-Minimum modules per string: Vmp at the hottest cell temperature must stay
+Minimum modules per string: Vmp at the hottest site temperature must stay
 above the inverter's minimum MPPT voltage.
 
 Run: python3 string_sizing.py
@@ -11,7 +11,7 @@ Run: python3 string_sizing.py
 
 import math
 
-STC_TEMP_C = 25.0  # Standard Test Conditions cell temperature [°C]
+STC_TEMP_C = 25.0  # Standard Test Conditions site temperature [°C]
 
 
 def read_float(prompt):
@@ -31,7 +31,7 @@ def max_modules_per_string(voc_v, coef_voc_pct, t_min_c, v_max_dc_v):
 
 
 def min_modules_per_string(vmp_v, coef_pmax_pct, t_site_max_c, v_mppt_min_v):
-    """Return (Vmp at t_cell_max_c [V], minimum modules per string).
+    """Return (Vmp at t_site_max_c [V], minimum modules per string).
 
     Datasheets give no Vmp coefficient, so the Pmax coefficient is used instead.
     """
@@ -63,11 +63,11 @@ def main():
 
     # --- Calculations ---
     voc_cold_v, max_modules = max_modules_per_string(voc_v, coef_voc_pct, t_min_c, v_max_dc_v)
-    vmp_hot_v, min_modules = min_modules_per_string(vmp_v, coef_pmax_pct, t_cell_max_c, v_mppt_min_v)
+    vmp_hot_v, min_modules = min_modules_per_string(vmp_v, coef_pmax_pct, t_site_max_c, v_mppt_min_v)
 
     # --- Results ---
     print(f"Voc at {t_min_c:.1f} °C: {voc_cold_v:.2f} V")
-    print(f"Vmp at {t_cell_max_c:.1f} °C: {vmp_hot_v:.2f} V")
+    print(f"Vmp at {t_site_max_c:.1f} °C: {vmp_hot_v:.2f} V")
     print(f"String Voc at {max_modules} modules: {max_modules * voc_cold_v:.1f} V")
     print(f"String Vmp at {min_modules} modules: {min_modules * vmp_hot_v:.1f} V")
 
